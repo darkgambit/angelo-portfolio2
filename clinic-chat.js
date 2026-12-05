@@ -101,6 +101,7 @@
   };
 
   const open = () => {
+    window.pfTrack?.('chat_open', { once: true });
     panel.hidden = false;
     root.classList.add('is-open');
     launch.setAttribute('aria-expanded', 'true');
@@ -141,6 +142,7 @@
     input.value = '';
     sendBtn.disabled = true;
     add('user', text);
+    window.pfTrack?.('chat_message');
     sent += 1;
     store.set('clinic-demo-count', String(sent));
 

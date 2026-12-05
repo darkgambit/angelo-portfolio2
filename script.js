@@ -503,6 +503,7 @@
 
   function openCase(card) {
     if (!fillCase(card)) return;
+    window.pfTrack?.('workflow_open');
     lastFocus = document.activeElement;
     modal.showModal();
     body.classList.add('is-locked');
@@ -896,6 +897,7 @@
         <div class="review-row"><span>Timeline</span><strong>${timelinePref}</strong></div>
       `;
       $('#booking-success').hidden = false;
+      window.pfTrack?.('booking_sent');
     } catch (err) {
       showError(err.message || 'Connection error while sending. Please check your network and try again.');
     } finally {
